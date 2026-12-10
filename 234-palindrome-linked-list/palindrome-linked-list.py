@@ -5,16 +5,15 @@
 #         self.next = next
 class Solution:
     def isPalindrome(self, head: Optional[ListNode]) -> bool:
-        arr = []
+        stack = []
         cur = head
+
         while cur:
-            arr.append(cur.val)
+            stack.append(cur.val)
             cur = cur.next
 
-        l, r = 0, len(arr) - 1
-        while l < r:
-            if arr[l] != arr[r]:
-                return False
-            l, r = l + 1, r - 1
+        cur = head
+        while cur and cur.val == stack.pop():
+            cur = cur.next
 
-        return True
+        return not cur
