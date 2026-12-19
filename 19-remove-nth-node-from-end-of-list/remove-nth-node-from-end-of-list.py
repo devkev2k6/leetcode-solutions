@@ -6,15 +6,17 @@
 
 class Solution:
     def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:
-        nodes = []
-        cur = head
-        while cur:
-            nodes.append(cur)
-            cur = cur.next
+        dummy = ListNode(0, head)
+        left = dummy
+        right = head
 
-        removeIndex = len(nodes) - n
-        if removeIndex == 0:
-            return head.next
+        while n > 0:
+            right = right.next
+            n -= 1
 
-        nodes[removeIndex - 1].next = nodes[removeIndex].next
-        return head
+        while right:
+            left = left.next
+            right = right.next
+
+        left.next = left.next.next
+        return dummy.next
